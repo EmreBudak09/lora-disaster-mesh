@@ -1,10 +1,8 @@
-# Afet Sonrası LoRa Mesh Tabanlı Algılama ve İzleme Sistemi
+# lora-disaster-mesh
+
+Afet Sonrası Altyapısız Arama-Kurtarma İçin Çok Sekmeli (Multi-Hop) LoRa Mesh ve Uçta Akustik Tespit Sistemi
 
 > **Akademik ve Deneysel Prototip Uyarısı:** Bu proje bir lisans tezi kapsamında geliştirilen deneysel bir prototiptir. Gerçek AFAD altyapısına bağlı değildir ve sertifikalı bir arama-kurtarma cihazı değildir. Haritadaki bina/enkaz konumları örnek maket koordinatlarıdır.
-
-## Projenin Amacı
-
-Büyük depremler sonrasında GSM baz istasyonlarının ve enerji altyapısının devre dışı kalması durumunda; enkaz bölgesindeki mekanik titreşim (sarsıntı), eğim, düdük sesi ve ritmik vurma belirtilerini uçta (edge) analiz edip **LoRa (433.5 MHz, SX1278 Ra-02)** kablosuz ağı üzerinden röleli olarak AFAD Gateway'e ve masaüstü izleme arayüzüne ileten 3 düğümlü bir prototip geliştirmektir.
 
 ## Sistem Mimarisi
 
@@ -21,10 +19,10 @@ Büyük depremler sonrasında GSM baz istasyonlarının ve enerji altyapısını
                  [Masaüstü İzleme Uygulaması (PySide6)]
 ```
 
-1. **Enkaz Düğümü (`NODE-01`):** ESP32 + SX1278 (Ra-02) + MPU-6050 + MAX4466. Titreşim, eğim ve ses analizi yapar; `QUAKE`, `WHISTLE`, `RHYTHMIC_KNOCK` vb. JSON olay paketleri üretir.
-2. **Röle Düğümü (`NODE-02`):** ESP32 + SX1278 (Ra-02). Kapsama dışındaki veya zayıf sinyalli paketleri `ttl` ve yineleme kontrolüyle Gateway'e aktarır (`hop_count`, `last_hop`).
-3. **AFAD Gateway (`NODE-03` / `GW-01`):** ESP32 + SX1278 (Ra-02). Kablosuz paketleri alır, yinelenen/geçersiz paketleri ayıklar ve USB Seri üzerinden bilgisayara aktarır.
-4. **Masaüstü İzleme Arayüzü (`desktop_app/`):** Python + PySide6 + pyserial + SQLite tabanlı çevrimdışı izleme merkezi.
+1. **Enkaz Düğümü (`nodes/Node1_Sensor`):** ESP32 + SX1278 (Ra-02) + MPU-6050 + MAX4466. Titreşim, eğim ve ses analizi yapar; `QUAKE`, `WHISTLE`, `RHYTHMIC_KNOCK` vb. JSON olay paketleri üretir.
+2. **Röle Düğümü (`nodes/Node2_Relay`):** ESP32 + SX1278 (Ra-02). Kapsama dışındaki veya zayıf sinyalli paketleri `ttl` ve yineleme kontrolüyle Gateway'e aktarır (`hop_count`, `last_hop`).
+3. **AFAD Gateway (`firmware/gateway_node` / `nodes/Node3_Gateway`):** ESP32 + SX1278 (Ra-02). Kablosuz paketleri alır, yinelenen/geçersiz paketleri ayıklar ve USB Seri üzerinden bilgisayara aktarır.
+4. **Masaüstü İzleme Arayüzü (`desktop_app/`):** Python + PySide6 + pyserial + SQLite tabanlı çevrimdışı izleme merkezi *(eski `arayuz/` klasörünün yerini almıştır)*.
 
 ## Masaüstü Arayüzü Özellikleri (`desktop_app/`)
 
@@ -85,12 +83,13 @@ Detaylar için [docs/COMMUNICATION_PROTOCOL.md](docs/COMMUNICATION_PROTOCOL.md) 
 ## Proje Klasör Yapısı
 
 ```text
-.
+lora-disaster-mesh/
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── requirements.txt
 ├── run_desktop_app.bat
-├── desktop_app/                    # Python/PySide6 masaüstü izleme arayüzü
+├── desktop_app/                    # Güncel masaüstü izleme arayüzü (Python / PySide6)
 │   ├── app/                        # Sabitler, veri modelleri ve coğrafi veri yükleyici
 │   ├── communication/              # Seri port (QThread) işçisi
 │   ├── data/                       # Çevrimdışı GeoJSON/JSON harita verileri (*.db yoksayılır)
@@ -98,16 +97,19 @@ Detaylar için [docs/COMMUNICATION_PROTOCOL.md](docs/COMMUNICATION_PROTOCOL.md) 
 │   ├── services/                   # Protokol doğrulayıcı ve alarm servisi
 │   ├── tests/                      # Birim testleri (pytest)
 │   └── ui/                         # PySide6 arayüz bileşenleri ve haritalar
-├── firmware/                       # ESP32 / SX1278 Arduino yazılımları
-│   ├── gateway_node/
-│   ├── stage1_usb_serial_test/
-│   ├── stage2_serial_gateway_sim/
-│   └── stage4_lora_spi_verify/
+├── nodes/                          # Arduino IDE uyumlu düğüm klasörleri (ESP32 / LoRa)
+│   ├── Node1_Sensor/               # Enkaz altı sensör düğümü
+│   ├── Node2_Relay/                # Röle / aktarıcı düğümü
+│   └── Node3_Gateway/              # AFAD Gateway düğümü
+├── firmware/                       # Doğrulama ve aşama bazlı ESP32 / SX1278 yazılımları
+├── telemetry_packet.h              # Ortak ikili telemetri başlık dosyası
 ├── hardware/                       # Bağlantı ve breadboard şemaları
 ├── docs/                           # Mimari, protokol, pinout ve test belgeleri
 ├── scripts/                        # Yardımcı betikler
 ├── PROJECT_STATE.md                # Güncel ilerleme durumu
-└── CHANGELOG.md                    # Değişiklik günlüğü
+├── CHANGELOG.md                    # Değişiklik günlüğü
+├── PROJE_SENKRON_YOL_HARITASI.md
+└── TEZ_BASLANGIC_VE_GOREV_RAPORU.md
 ```
 
 ## Güncel Durum
