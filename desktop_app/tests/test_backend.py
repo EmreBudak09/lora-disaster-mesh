@@ -235,3 +235,34 @@ def test_parse_node3_gateway_and_node1_sensor_fields():
     assert service.invalid_count == 0
     assert service.duplicate_count == 0
     repo.close()
+
+
+def test_parse_all_node1_event_types_including_collapse():
+    repo = EventRepository(":memory:")
+    service = AlarmService(repo)
+
+    for idx, (evt_in, evt_expected, sev) in enumerate(
+        [
+            ("COLLAPSE", "COLLAPSE", "HIGH"),
+            ("QUAKE", "VIBRATION", "HIGH"),
+            ("WHISTLE", "WHISTLE", "HIGH"),
+            ("HEARTBEAT", "HEARTBEAT", "LOW"),
+        ],
+        start=1,
+    ):
+        line = (
+            f'RX_JSON|RSSI:-60|SNR:8.2|DATA:'
+            f'{{"protocol_version":1,"message_id":"NODE01-{idx:04d}","node_id":"NODE01",'
+            f'"source_id":"NODE01","last_hop":"NODE02","destination":"GATEWAY",'
+            f'"event_type":"{evt_in}","severity":"{sev}","ttl":4,"hop_count":1,'
+            f'"acc_peak":1.75,"tilt":48.5,"snd_peak":1200}}'
+        )
+        res = service.ingest_serial_line(line)
+        assert res.kind == "EVENT", f"{evt_in} reddedildi: {res.message}"
+        assert res.event is not None
+        assert res.event.event_type == evt_expected
+        assert res.event.severity == sev
+
+    assert service.invalid_count == 0
+    assert service.buildings["B-01"].active_alarm is True
+    repo.close()

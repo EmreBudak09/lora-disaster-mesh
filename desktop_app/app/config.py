@@ -97,6 +97,7 @@ EVENT_TYPE_LABELS: Dict[str, str] = {
     "WHISTLE": "Düdük Sesi",
     "RHYTHMIC_KNOCK": "Ritmik Vurma",
     "VIBRATION": "Sarsıntı / Titreşim",
+    "COLLAPSE": "Göçük / Devrilme",
     "COMBINED": "Çoklu Belirti",
     "HEARTBEAT": "Düğüm Yaşam Sinyali",
     "TEST": "Test Alarmı",
