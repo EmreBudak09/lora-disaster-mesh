@@ -33,7 +33,7 @@ lora-disaster-mesh/
 │   ├── Node1_Sensor/
 │   │   └── Node1_Sensor.ino       # Enkaz altı sensör düğümü
 │   ├── Node2_Relay/
-│   │   └── Node2_Relay.ino        # (Eklenecek) Röle / aktarıcı düğümü
+│   │   └── Node2_Relay.ino        # Röle / aktarıcı düğümü
 │   └── Node3_Gateway/
 │       └── Node3_Gateway.ino      # (Eklenecek) AFAD Gateway düğümü
 ├── telemetry_packet.h             # Ortak 11-baytlık ikili telemetri başlık dosyası
