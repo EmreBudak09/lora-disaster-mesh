@@ -57,7 +57,7 @@ python -m desktop_app.main
 ```
 veya Windows'ta doğrudan:
 ```powershell
-run_desktop_app.bat
+desktop_app\run_desktop_app.bat
 ```
 
 ### 3. Birim testlerini çalıştırma
@@ -88,8 +88,8 @@ lora-disaster-mesh/
 ├── LICENSE
 ├── README.md
 ├── requirements.txt
-├── run_desktop_app.bat
 ├── desktop_app/                    # Güncel masaüstü izleme arayüzü (Python / PySide6)
+│   ├── run_desktop_app.bat         # Windows tek tık başlatıcı
 │   ├── app/                        # Sabitler, veri modelleri ve coğrafi veri yükleyici
 │   ├── communication/              # Seri port (QThread) işçisi
 │   ├── data/                       # Çevrimdışı GeoJSON/JSON harita verileri (*.db yoksayılır)
