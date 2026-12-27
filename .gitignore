@@ -1,0 +1,37 @@
+# Python sanal ortam
+.venv/
+venv/
+env/
+ENV/
+
+# Python derleme ve önbellek dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Çalışma zamanı veritabanları (harita GeoJSON/JSON dosyaları depoda tutulur)
+desktop_app/data/*.db
+desktop_app/data/*.db-journal
+desktop_app/data/*.db-shm
+desktop_app/data/*.db-wal
+*.sqlite
+*.sqlite3
+
+# IDE ve işletim sistemi dosyaları
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ortam değişkenleri / yerel gizli ayarlar
+.env
+.env.*

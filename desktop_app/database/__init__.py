@@ -1,0 +1,1 @@
+"""SQLite olay geçmişi deposu."""
