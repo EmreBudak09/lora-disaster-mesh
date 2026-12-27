@@ -31,7 +31,7 @@ lora-disaster-mesh/
 │   └── telemetry_protocol.py      # Geriye dönük uyumluluk modülü
 ├── nodes/                         # Arduino IDE uyumlu düğüm (ESP32 / LoRa) klasörleri
 │   ├── Node1_Sensor/
-│   │   └── Node1_Sensor.ino       # (Eklenecek) Enkaz altı sensör düğümü
+│   │   └── Node1_Sensor.ino       # Enkaz altı sensör düğümü
 │   ├── Node2_Relay/
 │   │   └── Node2_Relay.ino        # (Eklenecek) Röle / aktarıcı düğümü
 │   └── Node3_Gateway/
